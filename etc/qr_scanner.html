@@ -68,12 +68,12 @@
 		var outputMessage = document.getElementById("outputMessage");
 		var outputData = document.getElementById("outputData");
 
-		function drawLine(begin, end, color) {
+		function drawLine(begin, end) {
 			canvas.beginPath();
 			canvas.moveTo(begin.x, begin.y);
 			canvas.lineTo(end.x, end.y);
-			canvas.lineWidth = 4;
-			canvas.strokeStyle = color;
+            canvas.lineWidth = 4;
+			canvas.strokeStyle = '#00ff00';
 			canvas.stroke();
 		}
 
@@ -100,10 +100,10 @@
 					inversionAttempts: "dontInvert",
 				});
 				if (code) {
-					drawLine(code.location.topLeftCorner, code.location.topRightCorner, "#FF3B58");
-					drawLine(code.location.topRightCorner, code.location.bottomRightCorner, "#FF3B58");
-					drawLine(code.location.bottomRightCorner, code.location.bottomLeftCorner, "#FF3B58");
-					drawLine(code.location.bottomLeftCorner, code.location.topLeftCorner, "#FF3B58");
+					drawLine(code.location.topLeftCorner, code.location.topRightCorner);
+					drawLine(code.location.topRightCorner, code.location.bottomRightCorner);
+					drawLine(code.location.bottomRightCorner, code.location.bottomLeftCorner);
+					drawLine(code.location.bottomLeftCorner, code.location.topLeftCorner);
 					outputMessage.hidden = true;
 					outputData.parentElement.hidden = false;
 
